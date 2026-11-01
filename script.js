@@ -1,3 +1,4 @@
+
 const GITHUB_USER = "marcos-dev86";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -18,18 +19,26 @@ function setupTheme() {
     } else {
       root.removeAttribute("data-theme");
     }
-    if (toggle) toggle.setAttribute("aria-checked", theme === "light" ? "true" : "false");
+
+    if (toggle) {
+      toggle.setAttribute(
+        "aria-checked",
+        theme === "light" ? "true" : "false"
+      );
+    }
   }
 
   function toggleTheme() {
     const isLight = root.getAttribute("data-theme") === "light";
     const next = isLight ? "dark" : "light";
+
     applyTheme(next);
     localStorage.setItem(STORAGE_KEY, next);
   }
 
   if (toggle) {
     toggle.addEventListener("click", toggleTheme);
+
     toggle.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
@@ -65,10 +74,12 @@ async function typeTerminal() {
   for (const line of terminalLines) {
     const span = document.createElement("div");
     out.appendChild(span);
+
     for (const char of line.text) {
       span.textContent += char;
       await sleep(14 + Math.random() * 18);
     }
+
     await sleep(line.pause);
   }
 
@@ -91,10 +102,12 @@ function sleep(ms) {
 ========================================================= */
 function setupReveal() {
   const items = document.querySelectorAll(".reveal");
+
   if (reduceMotion) {
     items.forEach((el) => el.classList.add("is-visible"));
     return;
   }
+
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -106,6 +119,7 @@ function setupReveal() {
     },
     { threshold: 0.15 }
   );
+
   items.forEach((el) => io.observe(el));
 }
 
@@ -132,13 +146,20 @@ function setupStatusBar() {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const id = entry.target.id;
-          if (statusFile) statusFile.textContent = fileMap[id] || id;
+
+          if (statusFile) {
+            statusFile.textContent = fileMap[id] || id;
+          }
+
           if (statusPos) {
             const ln = Math.floor(Math.random() * 80) + 12;
             const col = Math.floor(Math.random() * 40) + 1;
             statusPos.textContent = `Ln ${ln}, Col ${col}`;
           }
-          tabs.forEach((t) => t.classList.toggle("is-active", t.dataset.tab === id));
+
+          tabs.forEach((t) =>
+            t.classList.toggle("is-active", t.dataset.tab === id)
+          );
         }
       });
     },
@@ -234,18 +255,24 @@ const SKILL_CATEGORIES = [
 
 function hexToRgba(hex, alpha) {
   const clean = hex.replace("#", "");
-  const bigint = parseInt(clean.length === 3
-    ? clean.split("").map((c) => c + c).join("")
-    : clean, 16);
+  const bigint = parseInt(
+    clean.length === 3
+      ? clean.split("").map((c) => c + c).join("")
+      : clean,
+    16
+  );
+
   const r = (bigint >> 16) & 255;
   const g = (bigint >> 8) & 255;
   const b = bigint & 255;
+
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
 function setupSkillsWidget() {
   const categoriesEl = document.getElementById("skillsCategories");
   const gridEl = document.getElementById("skillsGrid");
+
   if (!categoriesEl || !gridEl) return;
 
   categoriesEl.innerHTML = SKILL_CATEGORIES.map(
@@ -286,6 +313,7 @@ function setupSkillsWidget() {
   categoriesEl.addEventListener("click", (e) => {
     const btn = e.target.closest(".skills-category");
     if (!btn) return;
+
     renderCategory(btn.dataset.category);
   });
 
@@ -293,71 +321,84 @@ function setupSkillsWidget() {
 }
 
 /* =========================================================
-   5. PROJETOS — busca repositórios reais via API do GitHub
+   5. PROJETOS — lista fixa de repositórios selecionados
 ========================================================= */
-const FEATURED_REPO = "90mais3";
-
-const FALLBACK_PROJECTS = [
-  {
-    name: "90mais3",
-    description: "E-commerce completo, do catálogo ao checkout.",
-    html_url: "https://github.com/marcos-dev86",
-    language: "JavaScript",
-    stargazers_count: 0,
-  },
-  {
-    name: "the-daxy-world",
-    description: "Website institucional com foco em performance.",
-    html_url: "https://github.com/marcos-dev86",
-    language: "JavaScript",
-    stargazers_count: 0,
-  },
+const FEATURED_REPOS = [
+  "90mais3",
+  "Meme-Fighter-Game",
+  "Molify",
+  "api-type-faster",
+  "bank-tec",
+  "Jogo-RPG-Python",
 ];
+
+const FALLBACK_PROJECTS = FEATURED_REPOS.map((name) => ({
+  name,
+  description: "Confira os detalhes deste projeto no GitHub.",
+  html_url: `https://github.com/${GITHUB_USER}/${name}`,
+  language: null,
+  stargazers_count: 0,
+}));
 
 async function loadProjects() {
   const grid = document.getElementById("project-grid");
   const template = document.getElementById("project-card-template");
+
   if (!grid || !template) return;
 
+  grid.innerHTML = "";
+
   let repos = [];
+
   try {
     const res = await fetch(
-      `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=10`
+      `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100`
     );
-    if (!res.ok) throw new Error("API indisponível");
+
+    if (!res.ok) {
+      throw new Error("API indisponível");
+    }
+
     const data = await res.json();
-    repos = data
-      .filter((r) => !r.fork)
-      // remove o próprio repositório do portfólio (username/username),
-      // que não é um "projeto" e sempre aparece por ser atualizado com frequência
-      .filter((r) => r.name.toLowerCase() !== GITHUB_USER.toLowerCase())
-      .slice(0, 6);
+
+    const reposByName = new Map(
+      data.map((repo) => [repo.name.toLowerCase(), repo])
+    );
+
+    repos = FEATURED_REPOS.map((name) => {
+      const repo = reposByName.get(name.toLowerCase());
+
+      if (repo) return repo;
+
+      return FALLBACK_PROJECTS.find(
+        (fallback) => fallback.name.toLowerCase() === name.toLowerCase()
+      );
+    });
   } catch (err) {
-    repos = [];
-  }
-
-  if (repos.length === 0) repos = FALLBACK_PROJECTS;
-
-  // Projeto destaque (citado no README) sempre aparece primeiro
-  const featuredIndex = repos.findIndex(
-    (r) => r.name.toLowerCase() === FEATURED_REPO.toLowerCase()
-  );
-  if (featuredIndex > 0) {
-    const [featured] = repos.splice(featuredIndex, 1);
-    repos.unshift(featured);
+    repos = [...FALLBACK_PROJECTS];
   }
 
   repos.forEach((repo) => {
     const node = template.content.cloneNode(true);
     const card = node.querySelector(".project-card");
+
+    if (!card) return;
+
     card.href = repo.html_url;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
 
     node.querySelector(".project-name").textContent = repo.name;
-    node.querySelector(".project-desc").textContent =
-      repo.description || "Sem descrição por enquanto — dá uma olhada no repositório.";
 
-    const isFeatured = repo.name.toLowerCase() === FEATURED_REPO.toLowerCase();
+    node.querySelector(".project-desc").textContent =
+      repo.description ||
+      "Sem descrição por enquanto, dá uma olhada no repositório.";
+
+    const isFeatured =
+      repo.name.toLowerCase() === FEATURED_REPOS[0].toLowerCase();
+
     const badgeEl = node.querySelector(".project-badge");
+
     if (isFeatured) {
       card.classList.add("is-featured");
     } else if (badgeEl) {
@@ -365,6 +406,7 @@ async function loadProjects() {
     }
 
     const langEl = node.querySelector(".project-lang");
+
     if (repo.language) {
       langEl.textContent = repo.language;
     } else {
@@ -372,7 +414,10 @@ async function loadProjects() {
     }
 
     const starsEl = node.querySelector(".project-stars");
-    starsEl.textContent = `★ ${repo.stargazers_count || 0}`;
+
+    if (starsEl) {
+      starsEl.textContent = `★ ${repo.stargazers_count || 0}`;
+    }
 
     grid.appendChild(node);
   });
@@ -387,7 +432,11 @@ async function loadLiveStats() {
 
   try {
     const res = await fetch(`https://api.github.com/users/${GITHUB_USER}`);
-    if (!res.ok) throw new Error("API indisponível");
+
+    if (!res.ok) {
+      throw new Error("API indisponível");
+    }
+
     const user = await res.json();
 
     const stats = [
