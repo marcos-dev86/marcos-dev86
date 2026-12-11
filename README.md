@@ -25,12 +25,13 @@
 
 
 <br>
-<hr>
-
-
 <img src="https://img.shields.io/badge/sempre__aprendendo-true-2ea043?style=for-the-badge&logo=bookstack&logoColor=white" alt="Sempre aprendendo" />
 
 </div>
+<hr>
+
+
+
 
 <br>
 
