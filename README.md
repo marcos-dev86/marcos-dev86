@@ -1,3 +1,4 @@
+
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:1f6feb&height=220&section=header&text=Marcos%20Rosa&fontSize=60&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Full%20Stack%20Developer&descAlignY=58&descSize=22" alt="Banner Marcos Rosa" />
@@ -23,87 +24,40 @@
 
 ---
 
-
 <br>
 <hr>
 
+## Tecnologias & Ferramentas
 
-##  Tecnologias & Ferramentas
+```json
+{
+  "frontend": ["JavaScript", "React", "HTML5", "CSS3", "TypeScript"],
+  "backend": ["Python", "Java", "Node.js", "C++"],
+  "dados": ["SQL", "PostgreSQL", "MySQL"],
+  "sempre_aprendendo": true
+}
+```
 
-<div align="center">
-
-<table width="100%">
-  <tr>
-    <td width="22%" align="center"><b> Frontend</b></td>
-    <td width="78%" align="left">
-      <img src="https://skillicons.dev/icons?i=js,ts,react,html,css&theme=dark" alt="JavaScript, TypeScript, React, HTML5, CSS3" />
-    </td>
-  </tr>
-  <tr>
-    <td width="22%" align="center"><b> Backend</b></td>
-    <td width="78%" align="left">
-      <img src="https://skillicons.dev/icons?i=python,java,nodejs,cpp&theme=dark" alt="Python, Java, Node.js, C++" />
-    </td>
-  </tr>
-  <tr>
-    <td width="22%" align="center"><b> Dados</b></td>
-    <td width="78%" align="left">
-      <img align="middle" src="https://skillicons.dev/icons?i=postgres,mysql&theme=dark" alt="PostgreSQL, MySQL" />
-      <img align="middle" src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge" alt="SQL" />
-    </td>
-  </tr>
-  <tr>
-    <td width="22%" align="center"><b> Versionamento</b></td>
-    <td width="78%" align="left">
-      <img src="https://skillicons.dev/icons?i=git,github&theme=dark" alt="Git, GitHub" />
-    </td>
-  </tr>
-  <tr>
-    <td width="22%" align="center"><b> Desenvolvimento</b></td>
-    <td width="78%" align="left">
-      <img align="middle" src="https://skillicons.dev/icons?i=vscode&theme=dark" alt="VS Code" />
-      <img align="middle" src="https://img.shields.io/badge/Expo_Go-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo Go" />
-    </td>
-  </tr>
-  <tr>
-    <td width="22%" align="center"><b> DevOps</b></td>
-    <td width="78%" align="left">
-      <img src="https://skillicons.dev/icons?i=docker,linux&theme=dark" alt="Docker, Linux" />
-    </td>
-  </tr>
-  <tr>
-    <td width="22%" align="center"><b> Cloud</b></td>
-    <td width="78%" align="left">
-      <img src="https://skillicons.dev/icons?i=vercel&theme=dark" alt="Vercel" />
-    </td>
-  </tr>
-  <tr>
-    <td width="22%" align="center"><b> Design</b></td>
-    <td width="78%" align="left">
-      <img align="middle" src="https://skillicons.dev/icons?i=figma&theme=dark" alt="Figma" />
-      <img align="middle" src="https://img.shields.io/badge/Canva-00C4CC?style=for-the-badge&logo=canva&logoColor=white" alt="Canva" />
-    </td>
-  </tr>
-</table>
-
-<br/>
-
-<img src="https://img.shields.io/badge/sempre__aprendendo-true-2ea043?style=for-the-badge&logo=bookstack&logoColor=white" alt="Sempre aprendendo" />
-
-</div>
+```json
+{
+  "versionamento": ["Git", "GitHub"],
+  "desenvolvimento": ["VS Code", "Expo Go"],
+  "devops": ["Docker", "Linux"],
+  "cloud": ["Vercel", "Computação em Nuvem"],
+  "design": ["Canva", "Figma"],
+  "sempre_aprendendo": true
+}
+```
 
 <br>
 
-
-
--  Estudante ETEC Darcy Perreira de Moraes
--  1ºM-TEC Desenvolvimento de Sistemas
--  Construindo e destrinchando projetos full stack, do banco à interface 
+- Estudante ETEC Darcy Perreira de Moraes
+- 1ºM-TEC Desenvolvimento de Sistemas
+- Construindo e destrinchando projetos full stack, do banco à interface
 
 <br>
 
 <div align="center">
-
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:1f6feb&height=120&section=footer&text=Marcos%20Rosa&fontSize=28&fontColor=ffffff&fontAlignY=70" alt="Rodapé" />
 
