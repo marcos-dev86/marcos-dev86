@@ -326,7 +326,7 @@ function setupSkillsWidget() {
 const FEATURED_REPOS = [
   "90mais3",
   "Meme-Fighter-Game",
-  "Molify",
+  "Controle-de-Led-ESP32",
   "api-type-faster",
   "bank-tec",
   "Jogo-RPG-Python",
